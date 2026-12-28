@@ -10,10 +10,12 @@ import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -56,9 +58,10 @@ public class SideClientFish implements ClientModInitializer {
             String st = stars.toString().replace("*", "★").replace("h", "⯪");
             String es = emptyStars.toString().replace("e", "☆");
 
-
+            String text = registry.isPresent() ? registry.get().value().flavourText() : "fish.flavour_text.unknown";
+            lines.add(Component.translatableWithFallback(text, text).withColor(TextColor.GRAY).withStyle(ChatFormatting.ITALIC));
             lines.add(Component.literal(format.format(length) + "px").withColor(TextColor.GRAY));
-            lines.add(Component.literal(st).withColor(TextColor.GOLD).append(Component.literal(es).withColor(TextColor.GRAY)));
+            //  lines.add(Component.literal(st).withColor(TextColor.GOLD).append(Component.literal(es).withColor(TextColor.GRAY)));
         });
     }
 }

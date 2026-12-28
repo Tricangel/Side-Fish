@@ -1,4 +1,7 @@
 {
+  "fish.flavour_text.cod": "Cod is a cod which is a cod which is a cod",
+  "fish.flavour_text.salmon": "Sal you like to know",
+  "fish.flavour_text.unknown": "This doesn't seem to be a fish, but you aren't certain",
   "fish.size.baby": "Baby ",
   "fish.size.colossal": "Colossal ",
   "fish.size.gigantic": "Gigantic ",

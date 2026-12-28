@@ -41,18 +41,20 @@ public class FishingScreen extends Screen {
 
     @Override
     protected void init() {
+        int difficultyCopy = difficulty;
         Random random = new Random();
         int windowHeight = height;
 
-        fishingSpeed = 1.5f * ((float) windowHeight / 240);
+        fishingSpeed = (float) windowHeight /100;
+        chase = fishingSpeed * -20;
 
 
         minimumHeight = windowHeight / 8;
         maximumHeight = (windowHeight / 8) * 6;
 
-        SideFish.LOGGER.debug("Window Height {}", windowHeight);
-        SideFish.LOGGER.debug("Minimum Height {}", minimumHeight);
-        SideFish.LOGGER.debug("Maximum Height {}", maximumHeight);
+//        SideFish.LOGGER.debug("Window Height {}", windowHeight);
+//        SideFish.LOGGER.debug("Minimum Height {}", minimumHeight);
+//        SideFish.LOGGER.debug("Maximum Height {}", maximumHeight);
 
         this.addRenderableWidget(new ColourWidget(80, minimumHeight, 20, maximumHeight, Component.empty(), CommonColors.COSMOS_PINK));
         runWidget = this.addRenderableWidget(new ColourWidget(80, minimumHeight, 20, run, Component.empty(), CommonColors.GREEN));
@@ -61,29 +63,39 @@ public class FishingScreen extends Screen {
         int amount = (int) Math.clamp(Math.floor(difficulty / 2.2) + 1, 2, 5);
         amount = Math.clamp(random.nextInt(1, amount), 1, 6);
 
-        int minimumGap = 20;
+        int minimumGap = (int) (maximumHeight / (amount * 1.5));
         int previousHeight = minimumHeight;
-        for (int i = 0; i < amount; i++) {
+        for (int i = 0; i < amount - 1; i++) {
             if (difficulty == 0) break;
-            int health = difficulty == 1 ? 1 : i == amount - 1 ? difficulty : random.nextInt(1, difficulty);
+
+            int health = Mth.ceil(random.nextDouble(0.5, 1.2) * ((double) difficultyCopy / amount));
             difficulty -= health;
 
-            previousHeight = previousHeight + Math.max(random.nextInt(maximumHeight), minimumGap);
-            if (previousHeight > maximumHeight) {
-                previousHeight = maximumHeight - 10;
-                health = difficulty;
-                difficulty = 0;
-            }
+            previousHeight = previousHeight + Math.max(40, random.nextInt(minimumGap));
 
-            if (health == 0) continue;
-
-            ObstacleWidget widget = new ObstacleWidget(100, previousHeight, 30, 0, health);
-            this.addRenderableWidget(widget);
-
-            this.widgets.add(widget);
-            this.obstacles.add(new Obstacle(previousHeight));
+            addObstacle(previousHeight, health);
 
         }
+
+        previousHeight = previousHeight + Math.max(40, random.nextInt(minimumGap));
+
+        addObstacle(previousHeight, difficulty);
+
+        double total = 0;
+        for (ObstacleWidget widget1 : widgets) {
+
+            total += widget1.getHealth();
+        }
+
+        SideFish.LOGGER.debug("Difficulty {}", total == difficultyCopy ? "Correct" : "False");
+    }
+
+    public void addObstacle(int height, int health) {
+        ObstacleWidget widget = new ObstacleWidget(100, height, 30, 0, health);
+        this.addRenderableWidget(widget);
+
+        this.widgets.add(widget);
+        this.obstacles.add(new Obstacle(height));
     }
 
 
@@ -95,7 +107,7 @@ public class FishingScreen extends Screen {
             runWidget.setHeight(run);
         }
 
-        chase += .75f * fishingSpeed;
+        chase += .6f * fishingSpeed;
         chaseWidget.setHeight(Mth.floor(chase));
 
         if (run >= maximumHeight) {

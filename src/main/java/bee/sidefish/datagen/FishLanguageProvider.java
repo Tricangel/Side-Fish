@@ -23,5 +23,11 @@ public class FishLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("fish.size.baby", "Baby ");
         translationBuilder.add("fish.size.microscopic", "Microscopic ");
 
+        // welcome to bee sucking at making fish puns
+        translationBuilder.add("fish.flavour_text.unknown", "This doesn't seem to be a fish, but you aren't certain");
+        translationBuilder.add("fish.flavour_text.salmon", "Sal you like to know");
+        translationBuilder.add("fish.flavour_text.cod", "Cod is a cod which is a cod which is a cod");
+
+
     }
 }

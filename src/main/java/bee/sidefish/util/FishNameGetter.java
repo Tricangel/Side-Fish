@@ -20,11 +20,11 @@ public class FishNameGetter {
         if (scale > 1.7) return Component.translatable("fish.size.massive");
         if (scale > 1.4) return Component.translatable("fish.size.huge");
         if (scale > 1.2) return Component.translatable("fish.size.large");
-        if (scale > 0.85) return Component.empty();
-        if (scale > 0.7) return Component.translatable("fish.size.small");
-        if (scale > 0.55) return Component.translatable("fish.size.tiny");
-        if (scale > 0.4) return Component.translatable("fish.size.baby");
-        if (scale > 0.3) return Component.translatable("fish.size.microscopic");
+        if (scale > 0.9) return Component.empty();
+        if (scale > 0.8) return Component.translatable("fish.size.small");
+        if (scale > 0.7) return Component.translatable("fish.size.tiny");
+        if (scale > 0.6) return Component.translatable("fish.size.baby");
+        if (scale > 0.5) return Component.translatable("fish.size.microscopic");
 
         return Component.empty();
     }

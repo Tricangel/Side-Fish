@@ -7,6 +7,7 @@ import bee.sidefish.packet.StartFishingS2CPacket;
 import bee.sidefish.registry.AttachmentsToHelpFindTheFish;
 import bee.sidefish.registry.ComponentsForTheFish;
 import bee.sidefish.registry.RegistriesForTheFish;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -39,7 +40,7 @@ public abstract class FishingRodItemMixin {
     @WrapMethod(method = "use")
     private InteractionResult use(Level level, Player player, InteractionHand hand, Operation<InteractionResult> original) {
         if (player.fishing != null) {
-            //if (player.fishing.nibble == 0) return original.call(level, player, hand);
+            if (player.fishing.nibble == 0) return original.call(level, player, hand);
 
             if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.PASS;
 
@@ -60,29 +61,43 @@ public abstract class FishingRodItemMixin {
             Optional<Holder.Reference<FishInfo>> info = serverLevel.registryAccess().get(fishKey);
 
             FishInfo fishInfo;
-            fishInfo = info.map(Holder.Reference::value).orElseGet(() -> new FishInfo(1, 6));
+            fishInfo = info.map(Holder.Reference::value).orElseGet(() -> new FishInfo(1, 6, "fish.flavour_text.unknown"));
 
 
-            double a = 3;
-            while (a > 2.25 || a < 0.5) {
-                a = random.nextGaussian(1.25, 0.55);
+            double size = 3;
+            boolean isSmall = random.nextBoolean();
+
+            if (isSmall) {
+                while (size > 0.9 || size < 0.5) {
+                    size = Math.max(
+                            random.nextGaussian(1, 0.5),
+                            random.nextGaussian(1, 0.5)
+                    );
+                    size = Math.max(
+                            size,
+                            random.nextGaussian(1, 0.5)
+                    );
+
+                }
+            } else {
+                while (size < 1.1 || size > 2.25) {
+                    size = Math.min(
+                            random.nextGaussian(1.25, 0.55),
+                            random.nextGaussian(1.25, 0.55)
+                    );
+                    size = Math.min(
+                            size,
+                            random.nextGaussian(1.25, 0.55)
+                    );
+                }
             }
-            double b = 3;
-            while (b > 2.25 || b < 0.5) {
-                b = random.nextGaussian(1.25, 0.55);
-            }
-
-            double testA = a < 1 ? a * 1.25 : a - 1;
-            double testB = b < 1 ? b * 1.25 : b - 1;
-
-            double size = 1 - testA > 1 - testB ? a : b;
 
             size = Math.floor(size * 1000) / 1000;
 
             double difficultyMult = size > 1 ?
-                    Math.pow(size, 5) + Math.min(random.nextInt(3), random.nextInt(3))
+                    Math.pow(size, 4) + Math.min(random.nextInt(3), random.nextInt(3))
                     :
-                    Math.pow(size, -5) - 1 + Math.min(random.nextInt(3), random.nextInt(3));
+                    Math.pow(size, -4) - 1 + Math.min(random.nextInt(3), random.nextInt(3));
 
             double difficulty = Math.clamp((fishInfo.averageDifficulty() * difficultyMult * 1.5), 1, 300);
             difficulty = Math.ceil(difficulty);
@@ -99,5 +114,6 @@ public abstract class FishingRodItemMixin {
 
         return original.call(level, player, hand);
     }
+
 
 }

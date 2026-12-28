@@ -17,6 +17,10 @@ public class ObstacleWidget extends AbstractWidget  {
         this.startingHealth = health;
     }
 
+    public int getHealth() {
+        return health;
+    }
+
     public boolean damage(int amount) {
         health -= amount;
 
