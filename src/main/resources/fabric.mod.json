@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "side-fish",
+	"version": "${version}",
+	"name": "Side Fish",
+	"description": "Fish for the side",
+	"authors": [
+		"Bee :3"
+	],
+	"contact": {
+		"discord": "https://discord.gg/sgJvpPXz3X",
+		"fish-for-the-side": "fish"
+	},
+	"license": "FISH",
+	"icon": "assets/side-fish/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"bee.sidefish.SideFish"
+		],
+		"fabric-datagen": [
+			"bee.sidefish.SideFishDataGenerator"
+		],
+		"client": [
+			"bee.sidefish.SideClientFish"
+		]
+	},
+	"mixins": [
+		"side-fish.mixins.json"
+	],
+	"accessWidener": "side-fish.classtweaker",
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

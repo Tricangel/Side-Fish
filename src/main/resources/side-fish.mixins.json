@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "package": "bee.sidefish.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "EntityMixin",
+    "FishingRodItemMixin",
+    "ItemMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "client": [
+    "client.AvatarRendererMixin",
+    "client.EntityRendererMixin",
+    "client.FirstPersonHandsAndItemsMixin",
+    "client.FirstPersonHandsAndItemsRendererMixin",
+    "client.ItemEntityRendererMixin",
+    "client.ItemFrameEntityRendererMixin",
+    "client.ItemInHandLayerMixin"
+  ]
+}
