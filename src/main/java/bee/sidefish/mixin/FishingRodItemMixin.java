@@ -2,15 +2,19 @@ package bee.sidefish.mixin;
 
 import bee.sidefish.SideFish;
 import bee.sidefish.fish.FishInfo;
+import bee.sidefish.fish.WaterType;
+import bee.sidefish.fish.Weather;
 import bee.sidefish.item.FishSizeComponent;
 import bee.sidefish.packet.StartFishingS2CPacket;
 import bee.sidefish.registry.AttachmentsToHelpFindTheFish;
 import bee.sidefish.registry.ComponentsForTheFish;
+import bee.sidefish.registry.LootContextParamsToHelpTheFishKnowIfTheyShouldComeOut;
 import bee.sidefish.registry.RegistriesForTheFish;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.client.renderer.state.level.WeatherRenderState;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -40,13 +44,19 @@ public abstract class FishingRodItemMixin {
     @WrapMethod(method = "use")
     private InteractionResult use(Level level, Player player, InteractionHand hand, Operation<InteractionResult> original) {
         if (player.fishing != null) {
-            if (player.fishing.nibble == 0) return original.call(level, player, hand);
+            //if (player.fishing.nibble == 0) return original.call(level, player, hand);
 
             if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.PASS;
 
             Random random = new Random();
 
-            LootParams params = new LootParams.Builder(serverLevel).withParameter(LootContextParams.ORIGIN, player.fishing.position()).withParameter(LootContextParams.TOOL, player.getItemInHand(hand)).withParameter(LootContextParams.THIS_ENTITY, player.fishing).withLuck(player.getLuck()).create(LootContextParamSets.FISHING);
+            LootParams params = new LootParams.Builder(serverLevel)
+                    .withParameter(LootContextParamsToHelpTheFishKnowIfTheyShouldComeOut.WATER_TYPE, WaterType.getWaterType(level, player.fishing.getOnPos()))
+                    .withParameter(LootContextParams.TOOL, player.getItemInHand(hand))
+                    .withParameter(LootContextParams.THIS_ENTITY, player.fishing)
+                    .withParameter(LootContextParamsToHelpTheFishKnowIfTheyShouldComeOut.WEATHER, Weather.getWeather(level))
+                    .withLuck(player.getLuck()).create(LootContextParamsToHelpTheFishKnowIfTheyShouldComeOut.FISHING);
+
             LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(BuiltInLootTables.FISHING);
             List<ItemStack> items = lootTable.getRandomItems(params);
             ItemStack fish = items.getFirst();
@@ -95,9 +105,9 @@ public abstract class FishingRodItemMixin {
             size = Math.floor(size * 1000) / 1000;
 
             double difficultyMult = size > 1 ?
-                    Math.pow(size, 4) + Math.min(random.nextInt(3), random.nextInt(3))
+                    Math.pow(size, 3) / (fishInfo.averageLength() / 6)
                     :
-                    Math.pow(size, -4) - 1 + Math.min(random.nextInt(3), random.nextInt(3));
+                    Math.pow(size, -2) / (fishInfo.averageLength() / 6);
 
             double difficulty = Math.clamp((fishInfo.averageDifficulty() * difficultyMult * 1.5), 1, 300);
             difficulty = Math.ceil(difficulty);

@@ -3,49 +3,39 @@ import bee.sidefish.SideFish;
 void main() {
 
 
-    int unwanted = 0;
     double average = 0;
-    double averageRare = 0;
-    double averageRareSmall = 0;
-    double averageRareLarge = 0;
-    double averageSmall = 0;
-    double averageLarge = 0;
-    double highest = 0;
-    double lowest = 1;
-    int rolls = 1000;
+    int rolls = 30;
+    Map<Double, Double> diffs = new HashMap<>();
+
     for (int i = 0; i < rolls; i++) {
         double size = getSize();
+        Random random = new Random();
+        double avgSize = 1;
 
-        if (isRare(size)) {
-            if (size > 1) averageRareLarge++;
-            else averageRareSmall++;
-            unwanted++;
-            averageRare += size;
-        }
-        if (size > 1) averageLarge++;
-        else averageSmall++;
+        double difficultyMult = size > 1 ?
+                Math.pow(size, 3) / avgSize
+                :
+                Math.pow(size, -2) / avgSize;
 
-        if (size > highest) highest = size;
-        if (lowest > size) lowest = size;
+        double difficulty = Math.clamp((difficultyMult * 1.5), 1, 300);
+        difficulty = Math.ceil(difficulty);
 
-        average += size;
+        average += difficulty;
+        diffs.put(size, difficulty);
+
     }
-    double percentage = (double) unwanted / rolls;
-    double rareSmallPercentage = averageRareSmall / unwanted;
-    double rareLargePercentage = averageRareLarge / unwanted;
-    double smallPercentage = averageSmall / rolls;
-    double largePercentage = averageLarge / rolls;
-    System.out.println("Average roll is " + (average / rolls));
-    System.out.println(smallPercentage * 100 + "% of rolls were small");
-    System.out.println(largePercentage * 100 + "% of rolls were large");
-    System.out.println(percentage * 100 + "% of rolls were rare");
-    System.out.println("Average rare roll is " + (averageRare / unwanted));
-    System.out.println(rareSmallPercentage * 100 + "% of rare rolls were small");
-    System.out.println(rareLargePercentage * 100 + "% of rare rolls were large");
 
-    System.out.println();
-    System.out.println("Highest was " + highest);
-    System.out.println("Lowest was " + lowest);
+    List<Double> sizes = diffs.keySet().stream().sorted().toList();
+    List<Double> sorted = new ArrayList<>();
+    for (double size : sizes) {
+        sorted.add(diffs.get(size));
+    }
+
+    System.out.println("Average difficulty is " + (average / rolls));
+
+    System.out.println(sizes);
+    System.out.println(sorted);
+
 }
 
 private static double getSize() {

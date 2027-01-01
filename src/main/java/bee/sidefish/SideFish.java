@@ -4,12 +4,17 @@ import bee.sidefish.packet.StartFishingS2CPacket;
 import bee.sidefish.packet.StopFishingC2SPacket;
 import bee.sidefish.registry.AttachmentsToHelpFindTheFish;
 import bee.sidefish.registry.ComponentsForTheFish;
+import bee.sidefish.registry.LootContextParamsToHelpTheFishKnowIfTheyShouldComeOut;
 import bee.sidefish.registry.RegistriesForTheFish;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -39,12 +44,15 @@ public class SideFish implements ModInitializer {
 
 		ComponentsForTheFish.tellTheFishAboutComponents();
 		RegistriesForTheFish.informTheFishAboutThemselves();
+		LootContextParamsToHelpTheFishKnowIfTheyShouldComeOut.teachFishAboutTheWeather();
 
 		PayloadTypeRegistry.clientboundPlay().register(StartFishingS2CPacket.TYPE, StartFishingS2CPacket.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(StopFishingC2SPacket.TYPE, StopFishingC2SPacket.CODEC);
 
 
-
+		FabricLoader.getInstance().getModContainer(MOD_ID).ifPresent(container -> {
+			ResourceLoader.registerBuiltinPack(id("salmon_numbers"), container, Component.literal("Salmon Numbers"), PackActivationType.NORMAL);
+		});
 
 
 		ServerPlayNetworking.registerGlobalReceiver(StopFishingC2SPacket.TYPE, (payload, context) -> {

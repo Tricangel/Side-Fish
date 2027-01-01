@@ -1,7 +1,9 @@
 package bee.sidefish.client.screen;
 
+import bee.sidefish.SideFish;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
@@ -38,9 +40,19 @@ public class ObstacleWidget extends AbstractWidget  {
     @Override
     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 
-        graphics.fill(getX(), getY() + 1, getX() -20, getY() + 5, colour);
-        graphics.fill(getX(), getY() - 2, getX() + 13, getY() + 9, CommonColors.BLACK);
-        graphics.text(Minecraft.getInstance().font, String.valueOf(health), getX() + 2, getY(), CommonColors.WHITE);
+        int size = (int) (height / 7);
+        int offset = (int) (height / 5.7145);
+        int textOffset = (int) (height / 4.25);
+
+        graphics.blitSprite(GuiPipeline.TEXTURED, SideFish.id("obstacle"), getX() + offset, getY() - 4, size, size);
+
+        String[] health = String.valueOf(this.health).split("");
+
+        for (int i = 0; i < health.length; i++) {
+            int s = Integer.parseInt(health[i]);
+
+            graphics.blitSprite(GuiPipeline.TEXTURED, SideFish.id("font/" + s), getX() + textOffset + ((size / 8) * i), getY() -2 , size / 4, size / 4);
+        }
 
     }
 

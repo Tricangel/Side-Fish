@@ -4,11 +4,14 @@ import bee.sidefish.SideFish;
 import bee.sidefish.packet.StopFishingC2SPacket;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
 
@@ -22,8 +25,6 @@ public class FishingScreen extends Screen {
     private final List<ObstacleWidget> widgets = new ArrayList<>();
     private float chase = -100;
     private int run = 0;
-    private ColourWidget chaseWidget;
-    private ColourWidget runWidget;
     private boolean mouseDown = false;
 
     private int difficulty;
@@ -52,13 +53,7 @@ public class FishingScreen extends Screen {
         minimumHeight = windowHeight / 8;
         maximumHeight = (windowHeight / 8) * 6;
 
-//        SideFish.LOGGER.debug("Window Height {}", windowHeight);
-//        SideFish.LOGGER.debug("Minimum Height {}", minimumHeight);
-//        SideFish.LOGGER.debug("Maximum Height {}", maximumHeight);
 
-        this.addRenderableWidget(new ColourWidget(80, minimumHeight, 20, maximumHeight, Component.empty(), CommonColors.COSMOS_PINK));
-        runWidget = this.addRenderableWidget(new ColourWidget(80, minimumHeight, 20, run, Component.empty(), CommonColors.GREEN));
-        chaseWidget = this.addRenderableWidget(new ColourWidget(80, minimumHeight, 20, Mth.floor(chase), Component.empty(), CommonColors.RED));
 
         int amount = (int) Math.clamp(Math.floor(difficulty / 2.2) + 1, 2, 5);
         amount = Math.clamp(random.nextInt(1, amount), 1, 6);
@@ -90,8 +85,23 @@ public class FishingScreen extends Screen {
         SideFish.LOGGER.debug("Difficulty {}", total == difficultyCopy ? "Correct" : "False");
     }
 
+    @Override
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+
+        int size = (int) (height * 1.25);
+        int offset = this.minecraft.gui.screen().height / 8;
+
+
+        graphics.blit(GuiPipeline.TEXTURED, SideFish.id("textures/gui/sprites/progress.png"), offset, offset, 0, 0, size, run, size, size);
+        graphics.blit(GuiPipeline.TEXTURED, SideFish.id("textures/gui/sprites/chase.png"), offset, offset, 0, 0, size, Mth.floor(chase), size, size);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SideFish.id(mouseDown && canMove() ? "border_moving" : "border"), offset, offset, size, size);
+
+
+
+    }
+
     public void addObstacle(int height, int health) {
-        ObstacleWidget widget = new ObstacleWidget(100, height, 30, 0, health);
+        ObstacleWidget widget = new ObstacleWidget(0, height, 30, this.height, health);
         this.addRenderableWidget(widget);
 
         this.widgets.add(widget);
@@ -104,13 +114,11 @@ public class FishingScreen extends Screen {
     public void tick() {
         if (canMove() && mouseDown) {
             run = (int) (run + Math.floor(fishingSpeed));
-            runWidget.setHeight(run);
         }
 
         chase += .6f * fishingSpeed;
-        chaseWidget.setHeight(Mth.floor(chase));
 
-        if (run >= maximumHeight) {
+        if (run >= height / 1.51) {
             ClientPlayNetworking.send(new StopFishingC2SPacket(minecraft.player.getUUID()));
             this.onClose();
         }
