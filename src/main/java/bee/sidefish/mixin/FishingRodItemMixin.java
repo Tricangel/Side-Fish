@@ -75,7 +75,7 @@ public abstract class FishingRodItemMixin {
 
             if (player.getItemInHand(hand).has(ComponentsForTheFish.ATTACHED_BAIT)) {
                 dev = player.getItemInHand(hand).get(ComponentsForTheFish.ATTACHED_BAIT).bait().getOrDefault(ComponentsForTheFish.BAIT, 0f);
-                ItemStack bait = player.getItemInHand(hand).get(ComponentsForTheFish.ATTACHED_BAIT).bait();
+                ItemStack bait = player.getItemInHand(hand).get(ComponentsForTheFish.ATTACHED_BAIT).bait().copy();
                 bait.shrink(1);
                 player.getItemInHand(hand).set(ComponentsForTheFish.ATTACHED_BAIT, new AttachedBaitComponent(bait));
             }
