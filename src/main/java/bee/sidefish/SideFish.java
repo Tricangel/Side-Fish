@@ -40,6 +40,7 @@ public class SideFish implements ModInitializer {
 		LootContextParamsToHelpTheFishKnowIfTheyShouldComeOut.teachFishAboutTheWeather();
 		BlocksForCatchingFish.gatekeepTheBlocksFromTheFish();
 		BlockEntitiesForStoringFish.hideTheFishingRodsFromTheFish();
+		ItemsForTheSide.makeTheFishReal();
 
 		PayloadTypeRegistry.clientboundPlay().register(StartFishingS2CPacket.TYPE, StartFishingS2CPacket.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(StopFishingC2SPacket.TYPE, StopFishingC2SPacket.CODEC);

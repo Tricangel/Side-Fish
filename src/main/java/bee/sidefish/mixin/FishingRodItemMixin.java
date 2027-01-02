@@ -61,8 +61,8 @@ public abstract class FishingRodItemMixin {
 
             //screw youuuuuu multiple itemsssss
 
-            String namespace = fish.getItem().getDescriptionId().replace("item.", "").replace("block.", "").split("\\.")[0];
-            String path = fish.getItem().getDescriptionId().replace("item.", "").replace("block.", "").split("\\.")[1];
+            String namespace = fish.getItem().getDescriptionId().split("\\.")[1];
+            String path = fish.getItem().getDescriptionId().split("\\.")[2];
 
             ResourceKey<FishInfo> fishKey = ResourceKey.create(RegistriesForTheFish.FISH_INFO_KEY, Identifier.fromNamespaceAndPath(namespace, path));
             Optional<Holder.Reference<FishInfo>> info = serverLevel.registryAccess().get(fishKey);

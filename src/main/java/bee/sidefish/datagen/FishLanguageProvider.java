@@ -2,6 +2,7 @@ package bee.sidefish.datagen;
 
 import bee.sidefish.block.TackleBoxBlock;
 import bee.sidefish.registry.BlocksForCatchingFish;
+import bee.sidefish.registry.ItemsForTheSide;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
@@ -25,10 +26,20 @@ public class FishLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("fish.size.baby", "Baby ");
         translationBuilder.add("fish.size.microscopic", "Microscopic ");
 
+        translationBuilder.add(ItemsForTheSide.BASS, "Bass");
+        translationBuilder.add(ItemsForTheSide.DUNE_FISH, "Dune Fish");
+        translationBuilder.add(ItemsForTheSide.MAW_MOUTH, "Maw Mouth");
+        translationBuilder.add(ItemsForTheSide.TROUT, "Trout");
+
         // welcome to bee sucking at making fish puns
         translationBuilder.add("fish.flavour_text.unknown", "This doesn't seem to be a fish, but you aren't certain");
         translationBuilder.add("fish.flavour_text.salmon", "Sal you like to know");
         translationBuilder.add("fish.flavour_text.cod", "Cod is a cod which is a cod which is a cod");
+
+        translationBuilder.add("fish.flavour_text.trout", "How will this affect the trout population");
+        translationBuilder.add("fish.flavour_text.bass", "He said NO PICKLES!!!!!");
+        translationBuilder.add("fish.flavour_text.maw_mouth", "They're just hungry");
+        translationBuilder.add("fish.flavour_text.dune_fish", "Tastes like rocks");
 
         BlocksForCatchingFish.TACKLE_BOX.forEach(block -> {
             translationBuilder.add(block.asItem(), capital(((TackleBoxBlock) block).dyeColor.getName()) + " Tackle Box");
