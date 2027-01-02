@@ -2,6 +2,8 @@
   "average_difficulty": 3,
   "average_length": 6,
   "flavour_texts": [
-    "fish.flavour_text.maw_mouth1"
+    "fish.flavour_text.maw_mouth1",
+    "fish.flavour_text.maw_mouth2",
+    "fish.flavour_text.maw_mouth3"
     ]
 }

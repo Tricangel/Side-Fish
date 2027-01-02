@@ -1,5 +1,6 @@
 package bee.sidefish;
 
+import bee.sidefish.registry.CreativeTabsForTheFish;
 import bee.sidefish.packet.StartFishingS2CPacket;
 import bee.sidefish.packet.StopFishingC2SPacket;
 import bee.sidefish.registry.*;
@@ -34,6 +35,8 @@ public class SideFish implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		LOGGER.info("Hello Side Quest this is Side Fish");
+
+        CreativeTabsForTheFish.showFishWhereToHideInInventory();
 
 		ComponentsForTheFish.tellTheFishAboutComponents();
 		RegistriesForTheFish.informTheFishAboutThemselves();

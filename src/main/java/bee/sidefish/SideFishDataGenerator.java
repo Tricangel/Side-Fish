@@ -12,5 +12,5 @@ public class SideFishDataGenerator implements DataGeneratorEntrypoint {
 
 		pack.addProvider(FishLanguageProvider::new);
 		pack.addProvider(FishModelProvider::new);
-	}
+    }
 }

@@ -1,6 +1,0 @@
-{
-  "parent": "side-fish:block/template_open_tackle_box",
-  "textures": {
-    "all": "side-fish:block/pink_tackle_box"
-  }
-}

@@ -2,6 +2,8 @@
   "average_difficulty": 2,
   "average_length": 6,
   "flavour_texts": [
-    "fish.flavour_text.trout1"
+    "fish.flavour_text.trout1",
+    "fish.flavour_text.trout2",
+    "fish.flavour_text.trout3"
     ]
 }

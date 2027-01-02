@@ -2,6 +2,8 @@
   "average_difficulty": 3,
   "average_length": 6,
   "flavour_texts": [
-    "fish.flavour_text.dune_fish1"
+    "fish.flavour_text.dune_fish1",
+    "fish.flavour_text.dune_fish2",
+    "fish.flavour_text.dune_fish3"
   ]
 }

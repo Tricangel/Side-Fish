@@ -43,12 +43,22 @@ public class FishLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("fish.flavour_text.cod3", "Have you ever played cod? Like the fish, not the shooter");
 
         translationBuilder.add("fish.flavour_text.trout1", "How will this affect the trout population");
+        translationBuilder.add("fish.flavour_text.trout2", "Its staring at you... menacingly");
+        translationBuilder.add("fish.flavour_text.trout3", "Oh no, a trout");
 
         translationBuilder.add("fish.flavour_text.bass1", "He said NO PICKLES!!!!!");
+        translationBuilder.add("fish.flavour_text.bass2", "A good Musician");
+        translationBuilder.add("fish.flavour_text.bass3", "You're Such a Bass");
 
         translationBuilder.add("fish.flavour_text.maw_mouth1", "They're just hungry");
+        translationBuilder.add("fish.flavour_text.maw_mouth2", "I promise it doesn't bite");
+        translationBuilder.add("fish.flavour_text.maw_mouth3", "Just A Nibble");
 
         translationBuilder.add("fish.flavour_text.dune_fish1", "Tastes like rocks");
+        translationBuilder.add("fish.flavour_text.dune_fish2", "Dusty!");
+        translationBuilder.add("fish.flavour_text.dune_fish3", "I am so dune with this fish");
+
+        translationBuilder.add("creativeTab.side-fish", "Side-Fish");
 
         BlocksForCatchingFish.TACKLE_BOX.forEach(block -> {
             translationBuilder.add(block.asItem(), capital(((TackleBoxBlock) block).dyeColor.getName()) + " Tackle Box");
