@@ -1,6 +1,5 @@
 package bee.sidefish.mixin;
 
-import bee.sidefish.item.FishSizeComponent;
 import bee.sidefish.registry.ComponentsForTheFish;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.world.entity.Entity;

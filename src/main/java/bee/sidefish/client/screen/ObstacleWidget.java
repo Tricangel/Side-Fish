@@ -1,7 +1,6 @@
 package bee.sidefish.client.screen;
 
 import bee.sidefish.SideFish;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;

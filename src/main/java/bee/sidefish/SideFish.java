@@ -2,13 +2,8 @@ package bee.sidefish;
 
 import bee.sidefish.packet.StartFishingS2CPacket;
 import bee.sidefish.packet.StopFishingC2SPacket;
-import bee.sidefish.registry.AttachmentsToHelpFindTheFish;
-import bee.sidefish.registry.ComponentsForTheFish;
-import bee.sidefish.registry.LootContextParamsToHelpTheFishKnowIfTheyShouldComeOut;
-import bee.sidefish.registry.RegistriesForTheFish;
+import bee.sidefish.registry.*;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
-import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
@@ -22,8 +17,6 @@ import net.minecraft.stats.Stats;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -45,6 +38,8 @@ public class SideFish implements ModInitializer {
 		ComponentsForTheFish.tellTheFishAboutComponents();
 		RegistriesForTheFish.informTheFishAboutThemselves();
 		LootContextParamsToHelpTheFishKnowIfTheyShouldComeOut.teachFishAboutTheWeather();
+		BlocksForCatchingFish.gatekeepTheBlocksFromTheFish();
+		BlockEntitiesForStoringFish.hideTheFishingRodsFromTheFish();
 
 		PayloadTypeRegistry.clientboundPlay().register(StartFishingS2CPacket.TYPE, StartFishingS2CPacket.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(StopFishingC2SPacket.TYPE, StopFishingC2SPacket.CODEC);

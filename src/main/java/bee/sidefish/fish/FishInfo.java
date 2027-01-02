@@ -2,8 +2,6 @@ package bee.sidefish.fish;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 
 public record FishInfo(float averageDifficulty, float averageLength, String flavourText) {
     public static final Codec<FishInfo> CODEC = RecordCodecBuilder.create(i -> i.group(

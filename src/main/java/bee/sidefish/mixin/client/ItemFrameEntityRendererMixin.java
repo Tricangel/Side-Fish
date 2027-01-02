@@ -1,7 +1,6 @@
 package bee.sidefish.mixin.client;
 
 import bee.sidefish.client.render.ItemScaleRenderState;
-import bee.sidefish.item.FishSizeComponent;
 import bee.sidefish.registry.ComponentsForTheFish;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.SubmitNodeCollector;

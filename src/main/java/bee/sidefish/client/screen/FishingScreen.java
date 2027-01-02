@@ -3,21 +3,15 @@ package bee.sidefish.client.screen;
 import bee.sidefish.SideFish;
 import bee.sidefish.packet.StopFishingC2SPacket;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 
 public class FishingScreen extends Screen {
@@ -59,7 +53,7 @@ public class FishingScreen extends Screen {
         amount = Math.clamp(random.nextInt(1, amount), 1, 6);
 
         int minimumGap = (int) (maximumHeight / (amount * 1.5));
-        int previousHeight = minimumHeight;
+        int previousHeight = minimumHeight * 2;
         for (int i = 0; i < amount - 1; i++) {
             if (difficulty == 0) break;
 

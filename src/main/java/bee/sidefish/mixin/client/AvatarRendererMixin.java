@@ -1,7 +1,6 @@
 package bee.sidefish.mixin.client;
 
 import bee.sidefish.client.render.ItemScaleRenderState;
-import bee.sidefish.item.FishSizeComponent;
 import bee.sidefish.registry.ComponentsForTheFish;
 import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.model.player.PlayerModel;

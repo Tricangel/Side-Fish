@@ -10,5 +10,21 @@
   "fish.size.massive": "Massive ",
   "fish.size.microscopic": "Microscopic ",
   "fish.size.small": "Small ",
-  "fish.size.tiny": "Tiny "
+  "fish.size.tiny": "Tiny ",
+  "item.side-fish.black_tackle_box": "Black Tackle Box",
+  "item.side-fish.blue_tackle_box": "Blue Tackle Box",
+  "item.side-fish.brown_tackle_box": "Brown Tackle Box",
+  "item.side-fish.cyan_tackle_box": "Cyan Tackle Box",
+  "item.side-fish.gray_tackle_box": "Gray Tackle Box",
+  "item.side-fish.green_tackle_box": "Green Tackle Box",
+  "item.side-fish.light_blue_tackle_box": "Light Blue Tackle Box",
+  "item.side-fish.light_gray_tackle_box": "Light Gray Tackle Box",
+  "item.side-fish.lime_tackle_box": "Lime Tackle Box",
+  "item.side-fish.magenta_tackle_box": "Magenta Tackle Box",
+  "item.side-fish.orange_tackle_box": "Orange Tackle Box",
+  "item.side-fish.pink_tackle_box": "Pink Tackle Box",
+  "item.side-fish.purple_tackle_box": "Purple Tackle Box",
+  "item.side-fish.red_tackle_box": "Red Tackle Box",
+  "item.side-fish.white_tackle_box": "White Tackle Box",
+  "item.side-fish.yellow_tackle_box": "Yellow Tackle Box"
 }
