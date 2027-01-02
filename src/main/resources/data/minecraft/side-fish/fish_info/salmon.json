@@ -1,5 +1,9 @@
 {
   "average_difficulty": 1,
   "average_length": 6,
-  "flavour_text": "fish.flavour_text.salmon"
+  "flavour_texts": [
+    "fish.flavour_text.salmon1",
+    "fish.flavour_text.salmon2",
+    "fish.flavour_text.salmon3"
+  ]
 }

@@ -1,5 +1,7 @@
 {
   "average_difficulty": 2,
   "average_length": 6,
-  "flavour_text": "fish.flavour_text.bass"
+  "flavour_texts": [
+    "fish.flavour_text.bass1"
+  ]
 }

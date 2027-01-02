@@ -29,6 +29,7 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import org.apache.commons.lang3.RandomUtils;
 import org.spongepowered.asm.mixin.Mixin;
 
 import java.util.List;
@@ -68,7 +69,7 @@ public abstract class FishingRodItemMixin {
             Optional<Holder.Reference<FishInfo>> info = serverLevel.registryAccess().get(fishKey);
 
             FishInfo fishInfo;
-            fishInfo = info.map(Holder.Reference::value).orElseGet(() -> new FishInfo(1, 6, "fish.flavour_text.unknown"));
+            fishInfo = info.map(Holder.Reference::value).orElseGet(() -> new FishInfo(1, 6, List.of("fish.flavour_text.unknown")));
 
 
             float dev = 0;
@@ -105,6 +106,7 @@ public abstract class FishingRodItemMixin {
 
 
             fish.set(ComponentsForTheFish.ITEM_SCALE, (float) size);
+            fish.set(ComponentsForTheFish.FLAVOR_TEXT, level.getRandom().nextInt(0, 99));
             player.setAttached(AttachmentsToHelpFindTheFish.FISH, fish);
             ServerPlayNetworking.send((ServerPlayer) player, new StartFishingS2CPacket(difficulty));
             return InteractionResult.FAIL;

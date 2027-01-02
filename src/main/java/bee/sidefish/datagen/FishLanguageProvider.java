@@ -31,20 +31,28 @@ public class FishLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add(ItemsForTheSide.MAW_MOUTH, "Maw Mouth");
         translationBuilder.add(ItemsForTheSide.TROUT, "Trout");
 
-        // welcome to bee sucking at making fish puns
+        // welcome to bee sucking at making fish puns [neb here: don't worry my jokes are fishy enough]
         translationBuilder.add("fish.flavour_text.unknown", "This doesn't seem to be a fish, but you aren't certain");
-        translationBuilder.add("fish.flavour_text.salmon", "Sal you like to know");
-        translationBuilder.add("fish.flavour_text.cod", "Cod is a cod which is a cod which is a cod");
 
-        translationBuilder.add("fish.flavour_text.trout", "How will this affect the trout population");
-        translationBuilder.add("fish.flavour_text.bass", "He said NO PICKLES!!!!!");
-        translationBuilder.add("fish.flavour_text.maw_mouth", "They're just hungry");
-        translationBuilder.add("fish.flavour_text.dune_fish", "Tastes like rocks");
+        translationBuilder.add("fish.flavour_text.salmon1", "Sal you like to know");
+        translationBuilder.add("fish.flavour_text.salmon2", "Bears would love this catch");
+        translationBuilder.add("fish.flavour_text.salmon3", "Don't be SALty about MONdays");
+
+        translationBuilder.add("fish.flavour_text.cod1", "Cod is a cod which is a cod which is a cod");
+        translationBuilder.add("fish.flavour_text.cod2", "Finally, I cod one");
+        translationBuilder.add("fish.flavour_text.cod3", "Have you ever played cod? Like the fish, not the shooter");
+
+        translationBuilder.add("fish.flavour_text.trout1", "How will this affect the trout population");
+
+        translationBuilder.add("fish.flavour_text.bass1", "He said NO PICKLES!!!!!");
+
+        translationBuilder.add("fish.flavour_text.maw_mouth1", "They're just hungry");
+
+        translationBuilder.add("fish.flavour_text.dune_fish1", "Tastes like rocks");
 
         BlocksForCatchingFish.TACKLE_BOX.forEach(block -> {
             translationBuilder.add(block.asItem(), capital(((TackleBoxBlock) block).dyeColor.getName()) + " Tackle Box");
         });
-
     }
 
     public static String capital(String s) {

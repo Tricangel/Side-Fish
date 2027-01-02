@@ -27,7 +27,11 @@ public class ComponentsForTheFish {
             SideFish.id("attached_bait"),
             DataComponentType.<AttachedBaitComponent>builder().persistent(AttachedBaitComponent.CODEC).build()
     );
-
+    public static final DataComponentType<Integer> FLAVOR_TEXT = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            SideFish.id("flavor_text"),
+            DataComponentType.<Integer>builder().persistent(Codec.INT).build()
+    );
     public static void tellTheFishAboutComponents() {}
 
 
